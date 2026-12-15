@@ -16,7 +16,7 @@ disabled sessions keep Canvas and document editing.
 
 ## Updating a private connection
 
-1. Deploy the server. In ChatGPT open the existing Levelry Canvas plugin, then
+1. Deploy the server. In ChatGPT open the existing Levelry plugin, then
    Settings → Manage app → Refresh tools. Check for a success message.
 2. Open the linked app on the plugin details page. With Workspace and write
    access, confirm that `updateTaskSettings` is listed and `listObjects` describes

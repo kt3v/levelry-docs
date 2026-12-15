@@ -115,7 +115,7 @@ The skill teaches an agent **how** to work with the canvas. But a skill is passi
 Copy this block into your repo's `AGENTS.md` and replace `<BOARD_NAME>` with your Levelry project name:
 
 ```markdown
-## Levelry Canvas
+## Levelry
 
 This project's knowledge base lives on a Levelry canvas board named "<BOARD_NAME>",
 accessible via the Levelry MCP server (tools like `switchProject`, `searchDocuments`).

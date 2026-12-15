@@ -1,4 +1,4 @@
 interface:
-  display_name: "Levelry Canvas"
+  display_name: "Levelry"
   short_description: "Manage Levelry notes, fields, lists and boards"
   default_prompt: "Use $levelry-mcp to organize my selected project into a visual plan."

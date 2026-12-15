@@ -1,12 +1,12 @@
-# Levelry Canvas: личная установка и публичное ревью
+# Levelry: личная установка и публичное ревью
 
-Обновлено 15 декабря 2026 года. Личная версия 1.1.1 использует
+Обновлено 15 декабря 2026 года. Личная версия 1.1.3 использует
 зарегистрированное приложение. Пакет для каталога имеет собственную
-версию 0.2.0. Публичная отправка выполняется отдельно.
+версию 0.2.1. Публичная отправка выполняется отдельно.
 
 ## Ссылки
 
-- [Личный Levelry Canvas](https://chatgpt.com/plugins/plugin_asdk_app_6abd5dfc6eb88191afa78e230b75891e).
+- [Личный Levelry](https://chatgpt.com/plugins/plugin_asdk_app_6abd5dfc6eb88191afa78e230b75891e).
 - [Кабинет публикации](https://platform.openai.com/plugins).
 - [Верификация издателя](https://platform.openai.com/settings/organization/general).
 - [Процесс ревью](https://developers.openai.com/plugins/deploy/submission).
@@ -32,7 +32,7 @@
 
 ```sh
 node scripts/validate-plugin.mjs
-node scripts/package-plugin.mjs --private dev-6abd5dfc6eb88191afa78e230b75891e 1.1.2 /path/to/current-release
+node scripts/package-plugin.mjs --private dev-6abd5dfc6eb88191afa78e230b75891e 1.1.4 /path/to/current-release
 ```
 
 5. Используй ZIP с суффиксом `-personal-update` в Plugin Creator с
@@ -45,6 +45,10 @@ node scripts/package-plugin.mjs --private dev-6abd5dfc6eb88191afa78e230b75891e 1
 ## Иконки
 
 Для `logo` выбран цветной `assets/logo.svg` с сайта с квадратной областью просмотра.
+В `serverInfo.icons` сервер передаёт [цветной PNG 512 × 512](https://go.levelry.app/icons/icon-512.png).
+После Refresh tools в личной версии 1.1.3 ChatGPT Web по-прежнему показывает
+глобус в заголовке и разделе Apps. В боковой панели виден знак Levelry.
+
 В исходниках пакета `composerIcon` ссылается на контурный SVG.
 Для запуска из панели `openLevelry.icons` отдаёт отдельный
 [прозрачный SVG](https://levelry-server-hvyc5.ondigitalocean.app/chatgpt/icon.svg?v=6).
@@ -59,7 +63,7 @@ node scripts/package-plugin.mjs --private dev-6abd5dfc6eb88191afa78e230b75891e 1
 | Название, описание, категория, сайт, starter prompts, skill | Подготовлены; импортированы в личную карточку |
 | Логотип и composer icon | ChatGPT Web показывает глобус для личной карточки и с PNG, и с SVG. Оба файла сохранены в пакете. |
 | Брендовая иконка запуска панели | Проверена в тёмной теме ChatGPT Web. Контур различим, открывается выбор Workspace. |
-| MCP, сессии и права доступа | 1 115 серверных тестов прошли, lint и сборка успешны |
+| MCP, сессии и права доступа | 1 116 серверных тестов прошли, lint и сборка успешны |
 | Рабочий openLevelry | Прямой вызов установленного подключения прошёл без ошибки |
 | Запуск Open plugin | Реальный браузерный редактор загрузился через карточку |
 | Пять positive / три negative cases | Есть в manifest; живой прогон не зафиксирован |
@@ -109,7 +113,7 @@ Launch Plan прочитан обратно через MCP. В браузерн�
 Предлагаем 4–6 минут; это план записи, не требование по длительности.
 Использовать вымышленные данные, не показывать пароль и токены.
 
-1. Открыть Levelry Canvas из боковой панели, показать логотип и выбор
+1. Открыть Levelry из боковой панели, показать логотип и выбор
    проекта, затем открыть панель рядом с беседой.
 2. Выполнить `List my Levelry projects.` и показать доступные проекты.
 3. Выполнить `Create a new Levelry project called Review Notes.`;

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "levelry",
-  "version": "0.2.0",
-  "description": "Organize notes and projects in Levelry Canvas, List and Board with ChatGPT.",
+  "version": "0.2.1",
+  "description": "Map out a brainstorm with ChatGPT, connect related ideas on a canvas, and turn the next steps into a board you can work through.",
   "author": {
     "name": "Levelry",
     "url": "https://levelry.app"
@@ -22,9 +22,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Levelry Canvas",
-        "shortDescription": "Notes, lists and boards",
-        "longDescription": "Open Levelry Canvas from the ChatGPT sidebar. Find notes, edit documents, and connect ideas across layers. Use List and Board to organize the same notes by status, assignee, or custom fields. Save shared layer views or keep personal Workspace views private. Changes sync to your Levelry account. Requires a Levelry account and project access. Editing requires write permission.",
+        "displayName": "Levelry",
+        "shortDescription": "Turn ideas into a visual plan",
+        "longDescription": "Bring ChatGPT a rough idea, a meeting transcript, or a pile of notes. Ask it to map out what fits together and what still needs a decision. When you’re ready to act, turn the next steps into a board. Open any card to see the thinking behind it. Your notes stay in Levelry, ready for your next conversation.",
         "developerName": "Levelry",
         "category": "Productivity",
         "capabilities": [
@@ -99,7 +99,7 @@
         }
       },
       "publication": {
-        "release_notes": "Adds guidance for Workspace projects, note fields, Stack, filtered lists and boards. Updates project selection, conflict handling and Service skills."
+        "release_notes": "Uses the same Levelry name across ChatGPT and Codex and introduces the canvas and board through a brainstorming workflow."
       },
       "apps": "./.app.json"
     }

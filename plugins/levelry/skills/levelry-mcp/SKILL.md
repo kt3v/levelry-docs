@@ -3,7 +3,7 @@ name: levelry-mcp
 description: Use Levelry MCP to find and edit notes, organize a canvas, manage Workspace projects, set note fields, and work with Stack, List and Board views.
 ---
 
-# Levelry Canvas in ChatGPT
+# Levelry in ChatGPT
 
 Tool schemas and `initialize.instructions` already state bounds, sizing, patch ops,
 and connection rules — follow them. This skill covers what they don't.
