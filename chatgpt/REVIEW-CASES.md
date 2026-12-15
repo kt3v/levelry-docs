@@ -1,7 +1,7 @@
 # Private test and submission cases
 
 Run these with an actual registered ChatGPT OAuth connection. Record screenshots,
-the video, tool traces, and final server revisions. All rows are pending live QA.
+the video, tool traces, and final server revisions. Track each run against a specific release and use disposable fixtures for writes.
 
 | Type | Scenario | Expected result |
 | --- | --- | --- |
@@ -14,10 +14,15 @@ the video, tool traces, and final server revisions. All rows are pending live QA
 | Negative | Request a private project belonging to another account, or omit `projectId` | Missing ID fails validation; project ACL blocks the other account; no mutation and no project snapshot leak |
 | Negative | Modify/expire the UI capability, revoke the OAuth connection, or swap OAuth `resource` at exchange/refresh | No mutation; UI receives 401 and offers renewal/reconnection; exchange rejects resource widening |
 
-For a development server advertising Workspace, also check the following cases.
+When the server advertises Workspace, check these cases in a test project.
 
 | Scenario | Expected result |
 | --- | --- |
+| Inspect the catalog after Refresh tools | With write access, ChatGPT lists updateTaskSettings, fieldValues and includeTaskCatalog. The renewal tool is private and has no widget warning. |
+| Compare the directory logo and sidebar entry in light and dark themes | The listing uses the full-color logo. The launch icon retains transparent spaces under monochrome tinting. Record any fallback image separately. |
+| Define a choice field, attach an empty value, set an option and detach the field | The original note ID is stable. A field-presence filter includes the empty value and excludes the detached field. |
+| Add one existing note to a filtered shared view by ID | Only required fields change. Prior multi-choice values, other rows and the saved filters stay intact. Re-read by view ID. |
+| Retry a field edit after a concurrent change | The caller re-reads the source revision and reports conflicts or partial results without overwriting the competing change. |
 | Create a task in a Board column, change its status in List, then return to Canvas | The task keeps its status and remains in Stack until placed. No Levelry AI request is issued. |
 | Open a task from a different project in a private Workspace view | The document and ChatGPT context use the source project ID. The view context omits document bodies. |
 | Create a view, tag, project, and layer in the restricted iframe | Click and Enter each save once. Layer removal requires an in-panel confirmation. |

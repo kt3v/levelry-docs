@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "levelry",
-  "version": "0.1.5",
-  "description": "Create and edit a visual knowledge canvas with ChatGPT.",
+  "version": "0.2.0",
+  "description": "Organize notes and projects in Levelry Canvas, List and Board with ChatGPT.",
   "author": {
     "name": "Levelry",
     "url": "https://levelry.app"
@@ -13,14 +13,18 @@
     "canvas",
     "knowledge",
     "notes",
-    "diagrams"
+    "diagrams",
+    "workspace",
+    "fields",
+    "list",
+    "board"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Levelry Canvas",
-        "shortDescription": "Your ideas on a visual canvas",
-        "longDescription": "Open Levelry Canvas from the ChatGPT sidebar to work with notes, plans, and diagrams on a visual canvas. Select a project, arrange objects, edit their documents, and organize work into layers. Open the canvas beside a conversation and ask ChatGPT to find notes, add content, or connect ideas in the selected project. Changes are saved to your Levelry account. Requires a Levelry account and permission to access the project; creating and editing content requires write access.",
+        "shortDescription": "Notes, lists and boards",
+        "longDescription": "Open Levelry Canvas from the ChatGPT sidebar. Find notes, edit documents, and connect ideas across layers. Use List and Board to organize the same notes by status, assignee, or custom fields. Save shared layer views or keep personal Workspace views private. Changes sync to your Levelry account. Requires a Levelry account and project access. Editing requires write permission.",
         "developerName": "Levelry",
         "category": "Productivity",
         "capabilities": [
@@ -35,7 +39,7 @@
         "brandColor": "#8D6900",
         "brandColorDark": "#FFC700",
         "composerIcon": "./assets/sidebar-icon.svg",
-        "logo": "./assets/sidebar-icon.svg",
+        "logo": "./assets/logo.svg",
         "supportURL": "https://levelry.app/support",
         "privacyPolicyURL": "https://levelry.app/privacy",
         "termsOfServiceURL": "https://levelry.app/terms"
@@ -69,10 +73,10 @@
               "expected_behavior": "Use the explicit selected project ID and a valid layer. Add one object with its document, and show it in the editor."
             },
             {
-              "description": "Read the created note",
-              "prompt": "Find and read the Launch Plan note in the selected Levelry project.",
-              "tools_triggered": "searchDocuments, readDocument",
-              "expected_behavior": "Use the selected project ID and an ID returned by search. Return the saved document text without changing it."
+              "description": "Organize an existing note in a shared list",
+              "prompt": "In the selected Levelry layer, create a shared list of notes with a status field and show me the matching notes.",
+              "tools_triggered": "listObjects, updateTaskSettings, listObjects",
+              "expected_behavior": "Read the source catalog and revision. Save one shared List with a field presence condition, then verify its rows by view ID. Preserve other views and existing note values."
             }
           ],
           "negative": [
@@ -95,7 +99,7 @@
         }
       },
       "publication": {
-        "release_notes": "Initial Levelry canvas integration with ChatGPT sidebar entrypoints, project selection, document editing, and OAuth scopes."
+        "release_notes": "Adds guidance for Workspace projects, note fields, Stack, filtered lists and boards. Updates project selection, conflict handling and Service skills."
       },
       "apps": "./.app.json"
     }

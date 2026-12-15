@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://levelry-server-hvyc5.ondigitalocean.app/oauth/authorize",
+            "tokenUrl": "https://levelry-server-hvyc5.ondigitalocean.app/oauth/token",
             "client": {
               "mode": "dcr"
             },

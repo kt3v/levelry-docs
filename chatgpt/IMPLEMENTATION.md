@@ -9,11 +9,26 @@ AI note polishing, and Google Docs import.
 ## Workspace availability
 
 The server supplies `_meta.levelrySession.workspaceEnabled` on open and renewal.
-The development server enables List, Board, Stack, task properties, shared layer
-views, and private Workspace views. The single-file editor uses this capability
-even when built in production mode. Older servers and servers with the feature
-disabled keep the canvas and document editor. Production currently disables
-Workspace and task writes.
+Workspace is enabled by default in production and development. Setting
+`LEVELRY_WORKSPACE_ENABLED=false` disables Workspace automation. The embedded
+editor checks the session capability on open and renewal. Older servers and
+disabled sessions keep Canvas and document editing.
+
+## Updating a private connection
+
+1. Deploy the server. In ChatGPT open the existing Levelry Canvas plugin, then
+   Settings → Manage app → Refresh tools. Check for a success message.
+2. Open the linked app on the plugin details page. With Workspace and write
+   access, confirm that `updateTaskSettings` is listed and `listObjects` describes
+   field and view discovery. Test in a fresh conversation. This release exposes
+   26 model tools with write access, 11 with read-only access, and a separate
+   app-only renewal tool which does not render a widget.
+3. Recheck presentation, prompts and the registered app ID. A refresh or app
+   description edit can regenerate the manifest. Use the current release as
+   the base for a private skill update. Preserve its app mapping and assets.
+4. Run `node scripts/validate-plugin.mjs` and follow the
+   [personal release notes](PUBLICATION-PREP.ru.md). Check the installed skill
+   and version after uploading. Review the [live checks](REVIEW-CASES.md).
 
 Workspace requests use `/api/chatgpt/rooms/:projectId/workspace` with the UI
 capability. The server checks the OAuth scope and the workspace or direct
@@ -129,8 +144,7 @@ The configured/activated remote integration, registered host connection, sidebar
 media CSP/CORS checks, and the review cases must pass before public submission.
 Public submission also needs real privacy/terms/support URLs, domain verification,
 a dedicated reviewer account with seeded example projects, screenshots, and a demo
-video. Screenshots are optional under the current submission guide. These materials have not been fabricated or published. Add verified policy URLs to
-`plugin.json`'s OpenAI interface before submitting. A published plugin is subject
+video. Screenshots are optional under the current submission guide. These materials have not been fabricated or published. Recheck the listing URLs before submitting. A published plugin is subject
 to OpenAI review; a local package is not a public directory listing.
 
 The current submission flow uploads a ZIP at `https://platform.openai.com/plugins`.
@@ -140,7 +154,7 @@ Run `node scripts/package-plugin.mjs --draft` for an initial uploadable draft, o
 unsupported in public ZIP submissions. The local package remains mapped to its
 private ChatGPT connection.
 For personal/workspace testing, `--private` preserves the registered app mapping
-and creates `releases/levelry-plugin-0.1.0-private.zip`.
+and creates `releases/levelry-plugin-<version>-private.zip`.
 
 Rollback: set `CHATGPT_ENABLED=false`. Keep the additive client table and nullable
 project columns; legacy grants retain their existing project and audience.

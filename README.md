@@ -23,10 +23,7 @@ The new ChatGPT plugin is packaged in [`plugins/levelry`](plugins/levelry).
 It uses the dedicated `/mcp/chatgpt` endpoint and reuses the Levelry canvas editor.
 See [local readiness and publication materials](chatgpt/PUBLICATION-PREP.ru.md),
 [implementation and private setup](chatgpt/IMPLEMENTATION.md) and
-[review cases](chatgpt/REVIEW-CASES.md). Code has been pushed to the deployment
-branches and the production database migration has been applied. Enabling the
-server settings, registering in ChatGPT, live QA, and public directory review
-remain pending. See the [step-by-step launch guide](chatgpt/LAUNCH.ru.md).
+[review cases](chatgpt/REVIEW-CASES.md). The registered private connection uses OAuth and the production editor. After a server deployment refresh its tools in ChatGPT and verify the skill version separately. See the [step-by-step launch guide](chatgpt/LAUNCH.ru.md).
 
 ## MCP Server
 
@@ -46,7 +43,8 @@ See [Getting Your MCP Token](#getting-your-mcp-token) below for setup instructio
 |------------|-------------|
 | Read canvas state | List objects, search documents, read project metadata |
 | Write to canvas | Create objects, update positions and content, connect objects |
-| Multi-project | Switch between projects without reconnecting |
+| Workspace | Select projects by ID and read accessible layers across projects |
+| Fields and views | Set note properties, create Stack notes and filter shared or personal List and Board views |
 | Layer management | Place content on specific layers, move objects between layers |
 | Batch operations | Create up to 100 objects at once, update up to 200 |
 

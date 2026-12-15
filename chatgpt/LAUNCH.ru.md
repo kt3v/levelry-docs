@@ -107,7 +107,7 @@ node scripts/validate-plugin.mjs
 node scripts/package-plugin.mjs --private
 ```
 
-Результат: `releases/levelry-plugin-0.1.0-private.zip`. Этот вариант сохраняет
+Результат: `releases/levelry-plugin-<version>-private.zip`. Этот вариант сохраняет
 `.app.json`; для публичного submission используются отдельные `--draft`
 и `--submission`, которые убирают привязку из ZIP-копии.
 
@@ -132,8 +132,8 @@ extensions в клиенте. Внутри редактора выбери пр�
 беседе и убедись, что изменения попадают в правильный проект.
 
 Полный набор сценариев находится в [REVIEW-CASES.md](REVIEW-CASES.md).
-Проверки в настоящем ChatGPT пока не выполнены: локальные автоматические
-тесты не подтверждают внешний OAuth и отображение сайдбара.
+Обновление инструментов и запуск через OAuth проверяются отдельно от записи в проекты.
+Для новой версии открой Settings → Manage app → Refresh tools и проверь карточку в новой беседе.
 
 Если публикуешь только внутри своего workspace и являешься его админом:
 **Plugins → Personal → меню плагина → Publish**, затем выбери роли.
@@ -175,14 +175,14 @@ node scripts/validate-plugin.mjs
 node scripts/package-plugin.mjs --draft
 ```
 
-Результат: `releases/levelry-plugin-0.1.0-draft.zip`. Его можно загрузить
+Результат: `releases/levelry-plugin-<version>-draft.zip`. Его можно загрузить
 как черновик и увидеть замечания. После заполнения материалов используй:
 
 ```bash
 node scripts/package-plugin.mjs --submission
 ```
 
-Результат: `releases/levelry-plugin-0.1.0.zip`. Скрипт проверяет наличие
+Результат: `releases/levelry-plugin-<version>.zip`. Скрипт проверяет наличие
 основных полей; он не проверяет живой вход и не заменяет ревью.
 Он удаляет `.app.json` и `extensions.com.openai.apps` только из ZIP-копии:
 публичная загрузка принимает URL MCP, а привязка к существующему

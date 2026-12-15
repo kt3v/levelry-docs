@@ -12,6 +12,14 @@ if (!/^[a-z0-9-]+$/.test(manifest.name) || !/^\d+\.\d+\.\d+$/.test(manifest.vers
 const extension = manifest.extensions?.['com.openai'];
 if (!extension?.interface?.displayName) fail('Missing presentation metadata');
 if (mcp.mcpServers?.levelry?.type !== 'streamable-http' || new URL(mcp.mcpServers.levelry.url).protocol !== 'https:') fail('Expected remote HTTPS MCP transport');
+const connection = mcp.mcpServers.levelry;
+const auth = connection.extensions?.['com.openai']?.auth;
+if (auth?.type !== 'oauth' || auth.client?.mode !== 'dcr' || auth.resource !== connection.url ||
+    auth.authorizationUrl !== new URL('/oauth/authorize', connection.url).href ||
+    auth.tokenUrl !== new URL('/oauth/token', connection.url).href ||
+    auth.defaultScopes?.join(' ') !== 'mcp:read mcp:write') fail('Check the ChatGPT OAuth resource, client, endpoints and scopes');
+if (!extension.interface.logo || !extension.interface.composerIcon ||
+    extension.interface.logo === extension.interface.composerIcon) fail('Keep listing artwork separate from the monochrome icon');
 for (const value of [extension.interface.composerIcon, extension.interface.logo, extension.apps].filter(Boolean)) {
   if (!value.startsWith('./') || !path.resolve(root, value).startsWith(root + path.sep)) fail('Asset path escapes the plugin');
   await stat(path.resolve(root, value));
@@ -22,6 +30,12 @@ if (extension.apps) {
 }
 const skill = await readFile(path.join(root, 'skills/levelry-mcp/SKILL.md'), 'utf8');
 if (!skill.startsWith('---\nname: levelry-mcp\n') || !skill.includes('projectId')) fail('Missing project-aware skill');
+const guide = await readFile(new URL('../skills/levelry-mcp-guide/SKILL.md', import.meta.url), 'utf8');
+const workspace = text => text.split('## Workspace, fields and views\n')[1]?.split('\n## ')[0];
+if (!workspace(skill) || workspace(skill) !== workspace(guide)) fail('Workspace guidance differs between MCP clients');
+for (const field of ['fieldValues', 'updateTaskSettings', 'addToViewId', 'includeTaskCatalog', 'sourceRevision', 'workspaceViewId']) {
+  if (!workspace(skill).includes(field)) fail(`Missing Workspace guidance for ${field}`);
+}
 const marketplace = JSON.parse(await readFile(new URL('../.agents/plugins/marketplace.json', import.meta.url), 'utf8'));
 if (marketplace.plugins[0].source.path !== './plugins/levelry') fail('Wrong local marketplace source');
 console.log('Plugin package paths, metadata, MCP transport, skill, and marketplace validated.');
