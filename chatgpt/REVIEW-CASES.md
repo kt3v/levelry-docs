@@ -14,6 +14,16 @@ the video, tool traces, and final server revisions. All rows are pending live QA
 | Negative | Request a private project belonging to another account, or omit `projectId` | Missing ID fails validation; project ACL blocks the other account; no mutation and no project snapshot leak |
 | Negative | Modify/expire the UI capability, revoke the OAuth connection, or swap OAuth `resource` at exchange/refresh | No mutation; UI receives 401 and offers renewal/reconnection; exchange rejects resource widening |
 
+For a development server advertising Workspace, also check the following cases.
+
+| Scenario | Expected result |
+| --- | --- |
+| Create a task in a Board column, change its status in List, then return to Canvas | The task keeps its status and remains in Stack until placed. No Levelry AI request is issued. |
+| Open a task from a different project in a private Workspace view | The document and ChatGPT context use the source project ID. The view context omits document bodies. |
+| Create a view, tag, project, and layer in the restricted iframe | Click and Enter each save once. Layer removal requires an in-panel confirmation. |
+| Open an owned project with a read-only grant | Shared and private views remain browsable. Task and view edits are disabled. |
+| Revoke a project invitation and refocus the panel | The editor closes the project, clears the model context, and keeps unsent edits in the original outbox. |
+
 Also test narrow/phone viewport, dark/light host changes, inactive-panel polling,
 temporary network loss and retry, deep-link opening, supported image/PDF uploads,
 overlay upload bucket CORS, resource CSP, session teardown, and generic paid MCP

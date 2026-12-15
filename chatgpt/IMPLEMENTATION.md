@@ -1,8 +1,23 @@
 # Levelry in ChatGPT
 
-The implementation reuses `canvas_new2`'s CanvasStage, document editor, layers,
-Zustand operations, outbox, and v3 server executor. A separate entry point replaces
-the website shell. ChatGPT provides the conversation and model inference.
+The website and ChatGPT use the same `EditorSurface` for the canvas, documents,
+layers, task views, and quick capture. The embedded entry point handles the
+ChatGPT session and syncs edits through the Levelry outbox and v3 executor.
+ChatGPT provides the conversation. The embedded editor disables Levelry AI,
+AI note polishing, and Google Docs import.
+
+## Workspace availability
+
+The server supplies `_meta.levelrySession.workspaceEnabled` on open and renewal.
+The development server enables List, Board, Stack, task properties, shared layer
+views, and private Workspace views. The single-file editor uses this capability
+even when built in production mode. Older servers and servers with the feature
+disabled keep the canvas and document editor. Production currently disables
+Workspace and task writes.
+
+Workspace requests use `/api/chatgpt/rooms/:projectId/workspace` with the UI
+capability. The server checks the OAuth scope and the workspace or direct
+project invitation. A read-only grant also prevents saving private views.
 
 ## Source and artifacts
 
@@ -12,7 +27,7 @@ the website shell. ChatGPT provides the conversation and model inference.
 | `LevelryUnifiedServer` | `/mcp/chatgpt`, `/api/chatgpt`, OAuth resource binding, persistent client registration, revocable UI sessions, migration |
 | `levelry-docs` | `plugins/levelry/`, private repo marketplace, registration and package validation scripts |
 
-`npm run build:chatgpt` produces `dist-chatgpt/index.html` (~2.4 MB uncompressed).
+`npm run build:chatgpt` produces `dist-chatgpt/index.html`.
 `npm run build:deploy -- --mode production` also publishes it at
 `dist/chatgpt/index.html` next to the normal site. Netlify is configured to use
 this combined build. The server reads those bytes as an MCP UI resource; it
@@ -38,8 +53,9 @@ does not nest the website in another iframe.
 - Manual edits use the existing v3 transaction path. The editor polls while visible,
   serializes flushes, and reconciles remote edits. Failed writes remain in a
   user/project-scoped IndexedDB outbox. Website and plugin persistence are separated.
-- The editor publishes project/layer/selection/revision context, rather than entire
-  documents. The explicit Ask ChatGPT action sends a user message to the host.
+- The editor publishes the project, layer, selection, and revision to ChatGPT.
+  In List and Board it also includes the view ID, name, kind, grouping, and
+  filters. The context excludes document bodies and credentials.
 
 ## Deploy and privately connect
 
@@ -86,11 +102,16 @@ ChatGPT registration, current ZIP upload flow, and exact values.
 
 For local development, keep `CHATGPT_UI_HTML_URL` unset and set
 `CHATGPT_UI_HTML_PATH=../canvas_new2/dist-chatgpt/index.html`. Use a public HTTPS
-tunnel for a real ChatGPT connection; its canonical URL must also be the OAuth
-issuer/resource. The browser-only fixture host is available after a build at
-`http://localhost:5184/scripts/chatgpt-preview.html` when running
-`npm run dev -- --port 5184`. It uses fake data and does not authenticate or
-contact the production backend.
+tunnel for a real ChatGPT connection. Its canonical URL must also be the OAuth
+issuer/resource.
+
+For a browser-only check, run `npm run build:chatgpt` and `npm run dev` in
+`canvas_new2`. Open [the local preview](http://localhost:5173/scripts/chatgpt-preview.html).
+The sandbox runs the built editor with sample data and a simulated MCP host.
+Rebuild the editor after source changes. Use `?readonly` for a read-only grant
+or `?canvas` for the fallback. Use **Simulate remote edit** to check that a
+visible panel picks up changes. This preview does not test live OAuth or the
+registered ChatGPT panel.
 
 ## Validation status and release prerequisites
 
