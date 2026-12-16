@@ -44,7 +44,7 @@ See [Getting Your MCP Token](#getting-your-mcp-token) below for setup instructio
 | Read canvas state | List objects, search documents, read project metadata |
 | Write to canvas | Create objects, update positions and content, connect objects |
 | Workspace | Select projects by ID and read accessible layers across projects |
-| Fields and views | Set note properties, create Stack notes and filter shared or personal List and Board views |
+| Fields and views | Place new notes on the canvas, set their properties and filter shared or personal List and Board views |
 | Layer management | Place content on specific layers, move objects between layers |
 | Batch operations | Create up to 100 objects at once, update up to 200 |
 

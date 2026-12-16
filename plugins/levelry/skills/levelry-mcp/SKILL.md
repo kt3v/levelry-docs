@@ -1,6 +1,6 @@
 ---
 name: levelry-mcp
-description: Use Levelry MCP to find and edit notes, organize a canvas, manage Workspace projects, set note fields, and work with Stack, List and Board views.
+description: Use Levelry MCP to find and edit notes, organize a canvas, manage Workspace projects, set note fields, and work with List and Board views.
 ---
 
 # Levelry in ChatGPT
@@ -49,7 +49,8 @@ Use only tools and parameters in the current catalog. When a required capability
 - **Discovery.** Read `listObjects` with `includeWorkspace` for available sources and `includeTaskCatalog` for layers, fields, choices, members, shared views and revisions. Use exact IDs from the source project's catalog. Names can repeat. Keep personal settings private.
 - **List and Board.** Read a shared tab with `viewId` and `viewLayerId`, a personal project tab with `viewId` and `personalViews="project"`, or a saved Workspace tab with `workspaceViewId`. Check the returned sources, filters, and rows. Views can include ordinary notes. Use `total` for unique rows. Group counts span all pages and multi-choice groups may overlap.
 - **Source binding.** For Workspace document reads and note edits, send the saved `workspaceViewId` and the row's exact `projectId`. On writes include `sourceRevision` from the row or source catalog and the note's original `layerId`. Use one source project per call. Edit Markdown and geometry directly in the authorized source project.
-- **Stack.** Create an unplaced note with `createObject` using `name`, `layerId` and `fieldValues` keyed by field ID. Use option IDs for choices. Omit both coordinates. Inspect with `unplaced=true` and place the same note with `moveObjects` using both coordinates.
+- **Placement.** Choose free `x` and `y` coordinates on the source canvas for every new object, including notes for List and Board. Supply both coordinates to `createObject`, each item in `createMultipleObjects` and each `object.create` in `applyCanvasPatch`. For notes with properties, include `name`, `layerId` and `fieldValues` keyed by field ID. Use option IDs for choices.
+- **Stack.** Only users creating notes manually in List or Board can defer placement. Never send notes to Stack. Find existing unplaced notes with `listObjects(unplaced=true)`. When asked to place one, use `moveObjects` with its original ID and both coordinates.
 - **Definitions.** Use `updateTaskSettings` with `scope="fields"` and `field`. Give a name and kind for a new definition. Use an exact ID to connect or edit one. Supply `field.catalogRevision` from `workspaceCatalog.revision` for renames and completion changes. Use returned IDs for new fields and options.
 - **Values.** Use `updateTaskSettings` with `scope="values"`, `layerId` and up to 200 assignments in `values`. Each assignment specifies `objectId`, `field` and one edit. Use `value` to set, `add` to append a multi-choice option, `value: null` to keep an empty field, or `remove: true` to detach it. Group moves change only the requested field. Check `verified` and report only confirmed results if `partial` is true.
 - **Membership.** For an explicit addition of one existing source note to a filtered shared or Workspace view, use `scope="values"` with `addToViewId`. Change only fields necessary to match the saved filters. Preserve existing choices with `add`. If several matches are possible, clarify the intended value. Never change the view rules without a request.

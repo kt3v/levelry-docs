@@ -23,7 +23,8 @@ When the server advertises Workspace, check these cases in a test project.
 | Define a choice field, attach an empty value, set an option and detach the field | The original note ID is stable. A field-presence filter includes the empty value and excludes the detached field. |
 | Add one existing note to a filtered shared view by ID | Only required fields change. Prior multi-choice values, other rows and the saved filters stay intact. Re-read by view ID. |
 | Retry a field edit after a concurrent change | The caller re-reads the source revision and reports conflicts or partial results without overwriting the competing change. |
-| Create a task in a Board column, change its status in List, then return to Canvas | The task keeps its status and remains in Stack until placed. No Levelry AI request is issued. |
+| Create a task through MCP for a List or Board | The note appears at its supplied canvas coordinates. Omitting either coordinate rejects the entire request. |
+| Manually create a task in a Board column, change its status in List, then return to Canvas | The task keeps its status and remains in Stack until placed. No Levelry AI request is issued. |
 | Open a task from a different project in a private Workspace view | The document and ChatGPT context use the source project ID. The view context omits document bodies. |
 | Create a view, tag, project, and layer in the restricted iframe | Click and Enter each save once. Layer removal requires an in-panel confirmation. |
 | Open an owned project with a read-only grant | Shared and private views remain browsable. Task and view edits are disabled. |
