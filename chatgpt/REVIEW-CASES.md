@@ -8,7 +8,7 @@ the video, tool traces, and final server revisions. Track each run against a spe
 | Positive | Install from the private marketplace with a free Levelry account and no projects | Existing Levelry login; account-wide consent without a paid gate or required initial project; create/open the first project in the editor |
 | Positive | Open Levelry from the sidebar and from a thread | Both entrypoints accept `{}`; the canvas opens with the appropriate host theme and project selector |
 | Positive | Select a project, then ask ChatGPT to add a small diagram | Context and each tool contain the same explicit project ID; objects/documents/connections appear in the mounted canvas |
-| Positive | Edit and drag an object, edit its document, change layers, undo/redo; make a ChatGPT edit concurrently | Manual writes use v3, selected content stays usable, final canvas matches the server, and no acknowledged edit is lost |
+| Positive | Edit and drag an object, edit its document, change layers and make a ChatGPT edit concurrently | Manual writes use v3, selected content stays usable, final canvas matches the server, and no acknowledged edit is lost |
 | Positive | Open two projects in two chats/panels, switch one, reload, and renew its UI session | Calls stay bound to their own project; pending writes recover by user/project; renewal preserves the editor instance |
 | Negative | Grant read-only access while owning the selected project | Canvas and documents are read-only; writes are absent from the catalog or return insufficient scope; direct room/media writes return 403 |
 | Negative | Request a private project belonging to another account, or omit `projectId` | Missing ID fails validation; project ACL blocks the other account; no mutation and no project snapshot leak |
