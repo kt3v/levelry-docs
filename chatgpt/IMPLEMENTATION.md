@@ -20,9 +20,11 @@ disabled sessions keep Canvas and document editing.
    Settings → Manage app → Refresh tools. Check for a success message.
 2. Open the linked app on the plugin details page. With Workspace and write
    access, confirm that `updateTaskSettings` is listed and `listObjects` describes
-   field and view discovery. Test in a fresh conversation. This release exposes
-   26 model tools with write access, 11 with read-only access, and a separate
-   app-only renewal tool which does not render a widget.
+   field and view discovery. Check for `listActivity`, `findWorkspaceProjects`,
+   `searchWorkspace`, `moveObjectsToProject` and `copyObjectsToProject`. Inspect
+   the schemas for `viewOrder` and `removeOption`. Test in a fresh conversation.
+   Check for `taskIdentifier` on both `listObjects` and `searchWorkspace` before
+   testing exact task lookup. A skill release alone cannot enable a server feature.
 3. Recheck presentation, prompts and the registered app ID. A refresh or app
    description edit can regenerate the manifest. Use the current release as
    the base for a private skill update. Preserve its app mapping and assets.

@@ -31,6 +31,16 @@ if (extension.apps) {
 const skill = await readFile(path.join(root, 'skills/levelry-mcp/SKILL.md'), 'utf8');
 if (!skill.startsWith('---\nname: levelry-mcp\n') || !skill.includes('projectId')) fail('Missing project-aware skill');
 const guide = await readFile(new URL('../skills/levelry-mcp-guide/SKILL.md', import.meta.url), 'utf8');
+// Only selection and session behavior vary between the two hosts.
+function sharedGuidance(text, heading) {
+  const start = text.indexOf('\n## ' + heading + '\n');
+  const end = text.indexOf('\n## ', start + 1);
+  if (start < 0 || end < 0) fail('Missing context or shared instructions for ' + heading);
+  return text.slice(0, start) + text.slice(end);
+}
+if (sharedGuidance(skill, 'ChatGPT context') !== sharedGuidance(guide, 'Project context')) {
+  fail('Shared Levelry guidance differs between MCP clients');
+}
 const workspace = text => text.split('## Workspace, fields and views\n')[1]?.split('\n## ')[0];
 if (!workspace(skill) || workspace(skill) !== workspace(guide)) fail('Workspace guidance differs between MCP clients');
 for (const field of ['fieldValues', 'updateTaskSettings', 'addToViewId', 'includeTaskCatalog', 'sourceRevision', 'workspaceViewId']) {
