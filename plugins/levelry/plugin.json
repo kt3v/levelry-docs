@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "levelry",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Map out a brainstorm with ChatGPT, connect related ideas on a canvas, and turn the next steps into a board you can work through.",
   "author": {
     "name": "Levelry",
@@ -25,7 +25,7 @@
         "displayName": "Levelry",
         "shortDescription": "Turn ideas into a visual plan",
         "longDescription": "Bring ChatGPT a rough idea, a meeting transcript, or a pile of notes. Ask it to map out what fits together and what still needs a decision. When you’re ready to act, turn the next steps into a board. Open any card to see the thinking behind it. Your notes stay in Levelry, ready for your next conversation.",
-        "developerName": "Levelry",
+        "developerName": "Ihar Kutuzau",
         "category": "Productivity",
         "capabilities": [
           "Read",
@@ -99,7 +99,7 @@
         }
       },
       "publication": {
-        "release_notes": "Agents place new notes on the canvas immediately, including notes created for List and Board. People adding notes manually in those views can still choose a position later."
+        "release_notes": "Find tasks by their displayed number, review work across projects in All tasks, and organize notes in Lists and Boards. The updated skill checks source notes after bulk changes and distinguishes transferring a single attachment from moving a whole note. Available actions depend on the connected tools and your project permissions."
       },
       "apps": "./.app.json"
     }

@@ -14,7 +14,13 @@ Workspace is enabled by default in production and development. Setting
 editor checks the session capability on open and renewal. Older servers and
 disabled sessions keep Canvas and document editing.
 
-## Updating a private connection
+## Updating the directory listing
+
+Use [the existing publisher entry](https://platform.openai.com/plugins/manage/plugin_asdk_app_6ac9707d0aa881919c80dc052ed4722f)
+and the [release guide](PUBLICATION-PREP.ru.md). Check the live MCP findings separately
+from the metadata and skill review. The personal connection below is retired.
+
+## Historical private connection setup
 
 1. Deploy the server. In ChatGPT open the existing Levelry plugin, then
    Settings → Manage app → Refresh tools. Check for a success message.

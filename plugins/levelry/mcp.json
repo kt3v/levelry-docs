@@ -10,6 +10,7 @@
             "type": "oauth",
             "authorizationUrl": "https://levelry-server-hvyc5.ondigitalocean.app/oauth/authorize",
             "tokenUrl": "https://levelry-server-hvyc5.ondigitalocean.app/oauth/token",
+            "registrationUrl": "https://levelry-server-hvyc5.ondigitalocean.app/oauth/register",
             "client": {
               "mode": "dcr"
             },

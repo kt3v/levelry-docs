@@ -17,13 +17,11 @@ Levelry is a visual knowledge base platform built around:
 
 ---
 
-## ChatGPT sidebar integration (private preview)
+## ChatGPT plugin
 
-The new ChatGPT plugin is packaged in [`plugins/levelry`](plugins/levelry).
-It uses the dedicated `/mcp/chatgpt` endpoint and reuses the Levelry canvas editor.
-See [local readiness and publication materials](chatgpt/PUBLICATION-PREP.ru.md),
-[implementation and private setup](chatgpt/IMPLEMENTATION.md) and
-[review cases](chatgpt/REVIEW-CASES.md). The registered private connection uses OAuth and the production editor. After a server deployment refresh its tools in ChatGPT and verify the skill version separately. See the [step-by-step launch guide](chatgpt/LAUNCH.ru.md).
+Install [Levelry from the ChatGPT directory](https://chatgpt.com/plugins/plugin_asdk_app_6ac9707d0aa881919c80dc052ed4722f).
+The [plugin source](plugins/levelry) uses the dedicated `/mcp/chatgpt` endpoint and the Levelry editor.
+See the [release guide](chatgpt/PUBLICATION-PREP.ru.md) and [review cases](chatgpt/REVIEW-CASES.md).
 
 ## MCP Server
 

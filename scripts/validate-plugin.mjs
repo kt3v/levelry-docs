@@ -17,6 +17,7 @@ const auth = connection.extensions?.['com.openai']?.auth;
 if (auth?.type !== 'oauth' || auth.client?.mode !== 'dcr' || auth.resource !== connection.url ||
     auth.authorizationUrl !== new URL('/oauth/authorize', connection.url).href ||
     auth.tokenUrl !== new URL('/oauth/token', connection.url).href ||
+    auth.registrationUrl !== new URL('/oauth/register', connection.url).href ||
     auth.defaultScopes?.join(' ') !== 'mcp:read mcp:write') fail('Check the ChatGPT OAuth resource, client, endpoints and scopes');
 if (!extension.interface.logo || !extension.interface.composerIcon ||
     extension.interface.logo === extension.interface.composerIcon) fail('Keep listing artwork separate from the monochrome icon');
