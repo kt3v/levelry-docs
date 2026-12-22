@@ -94,7 +94,7 @@ Restart the agent after adding the token — Levelry tools will appear automatic
 
 ## The Skill
 
-The [`levelry-mcp` skill](skills/levelry-mcp-guide/SKILL.md) helps an agent choose how to work with your project. Ask a question and it looks for evidence in existing notes. Ask for a plan and it connects decisions to actions, reusing the same notes across Canvas, List and Board. It checks changes in the source project before reporting results.
+The [`levelry-mcp` skill](skills/levelry-mcp-guide/SKILL.md) helps an agent choose how to work with your project. Ask a question and it looks for evidence in existing notes. Ask for a plan and it connects decisions to actions, reusing the same notes across Canvas, List and Board. It checks changes in the source project before reporting results. Saved views supply filters and grouping. Temporary screen settings and personal row order depend on the connected host. Archived Service skills remain readable as reference documents and cannot run.
 
 The [ChatGPT edition](plugins/levelry/skills/levelry-mcp/SKILL.md) shares the same guidance and adds editor selection and conversation scope. Update both editions together and run `node scripts/validate-plugin.mjs` before packaging. App tool discovery and skill releases are separate.
 

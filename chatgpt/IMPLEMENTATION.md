@@ -144,6 +144,8 @@ consent, creation of the first project, read-only ownership, PKCE/resource
 binding, expired/tampered/revoked UI sessions, project ACLs, and sync recovery.
 The fixture host HTTP asset is served successfully. A visual browser session and
 a real ChatGPT installation were unavailable during automated implementation QA.
+The current launcher is `openLevelryEditor`. Cached clients can still call the original name with the same authorization checks.
+
 The user subsequently registered the MCP app and confirmed the editor with its
 project selector renders in ChatGPT at the `openLevelry` entrypoint. Manual-write
 sync, ChatGPT-write sync, media, and the complete review cases remain unverified.

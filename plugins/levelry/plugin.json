@@ -51,7 +51,7 @@
             {
               "description": "Open the visual editor",
               "prompt": "Open my Levelry canvas.",
-              "tools_triggered": "openLevelry",
+              "tools_triggered": "openLevelryEditor",
               "expected_behavior": "Open the interactive editor and show projects accessible to the connected account."
             },
             {
