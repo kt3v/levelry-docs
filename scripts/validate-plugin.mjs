@@ -49,7 +49,7 @@ if (sharedGuidance(skill, 'ChatGPT context') !== sharedGuidance(guide, 'Project 
 }
 const workspace = text => text.split('## Workspace, fields and views\n')[1]?.split('\n## ')[0];
 if (!workspace(skill) || workspace(skill) !== workspace(guide)) fail('Workspace guidance differs between MCP clients');
-for (const field of ['fieldValues', 'updateTaskSettings', 'addToViewId', 'includeTaskCatalog', 'sourceRevision', 'workspaceViewId', 'scope="project"', 'groupBy']) {
+for (const field of ['fieldValues', 'updateTaskSettings', 'addToViewId', 'includeTaskCatalog', 'sourceRevision', 'workspaceViewId', 'scope="project"', 'scope="team"', 'canvasView', 'filters.spec', 'groupBy']) {
   if (!workspace(skill).includes(field)) fail(`Missing Workspace guidance for ${field}`);
 }
 const marketplace = JSON.parse(await readFile(new URL('../.agents/plugins/marketplace.json', import.meta.url), 'utf8'));

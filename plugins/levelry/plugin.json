@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "levelry",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Map out a brainstorm with ChatGPT, connect related ideas on a canvas, and turn the next steps into a board you can work through.",
   "author": {
     "name": "Levelry",
@@ -99,7 +99,7 @@
         }
       },
       "publication": {
-        "release_notes": "Find tasks by their displayed number, review work across projects in All tasks, and organize notes in Lists and Boards. The updated skill checks source notes after bulk changes and distinguishes transferring a single attachment from moving a whole note. Available actions depend on the connected tools and your project permissions."
+        "release_notes": "Adds guidance for Views v2 filters and controls, shared team Workspace views, and built-in layer Canvas display templates alongside the single List and Board per layer layout model. Available actions depend on the connected tools and your project permissions."
       },
       "apps": "./.app.json"
     }
