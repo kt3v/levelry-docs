@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "levelry",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Map out a brainstorm with ChatGPT, connect related ideas on a canvas, and turn the next steps into a board you can work through.",
   "author": {
     "name": "Levelry",
@@ -99,7 +99,7 @@
         }
       },
       "publication": {
-        "release_notes": "Adds guidance for Views v2 filters and controls, shared team Workspace views, and built-in layer Canvas display templates alongside the single List and Board per layer layout model. Available actions depend on the connected tools and your project permissions."
+        "release_notes": "Updates project targeting guidance: ChatGPT passes the exact project, and the Workspace where supported, on each call without changing other sessions. Invalid targets fail without falling back to another project."
       },
       "apps": "./.app.json"
     }
