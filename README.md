@@ -21,7 +21,6 @@ Levelry is a visual knowledge base platform built around:
 
 Install [Levelry from the ChatGPT directory](https://chatgpt.com/plugins/plugin_asdk_app_6ac9707d0aa881919c80dc052ed4722f).
 The [plugin source](plugins/levelry) uses the dedicated `/mcp/chatgpt` endpoint and the Levelry editor.
-See the [release guide](chatgpt/PUBLICATION-PREP.ru.md) and [review cases](chatgpt/REVIEW-CASES.md).
 
 ## MCP Server
 
