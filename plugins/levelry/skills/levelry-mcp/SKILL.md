@@ -25,7 +25,8 @@ Help the next reader find the decision, understand why it was made and pick up t
 ## ChatGPT context
 
 - Prefer the project and layer selected in this conversation. Pass the exact `projectId` (and optional `workspaceId` where advertised by the connected tool schema) on project calls and `layerId` on creation. Explicit targets never change session state, and target errors never fall back to another project. A Workspace row belongs to its source project. Never infer selection from another conversation or a token-wide default.
-- Resolve named projects with `listProjects`. Open the editor with `openLevelryEditor` and the resolved `projectId`. Use `openLevelry` only if the connected catalog lists that older name instead. Call one launcher once. Use `{}` only for an explicit picker or creation flow with no target. `switchProject` takes an explicit ID. ChatGPT uses v3 with `baseSeq` per target project.
+- Resolve named projects with `listProjects`. Open the editor with `openLevelryEditor` and the resolved `projectId`. Use `openLevelry` only if the connected catalog lists that older name instead. Call one launcher once. If the user wants to open Levelry and has no target, pass `{}`. Use the returned `projectId` when present. `switchProject` takes an explicit ID. ChatGPT uses v3 with `baseSeq` per target project.
+- Levelry may have created a first board during connection. Reuse the project the editor opened. If it is empty and writable, ask what the user is working on and offer to add the first few notes. If no project opened, check the returned list or call `listProjects`. Offer to create a project only if the list is empty and the connection allows creation. With read-only consent, explain how to reconnect with **Read + Write** when the user wants edits.
 - Reason in ChatGPT. Keep actions within OAuth scope and project permissions. Do not call internal AI routes or promise unlimited inference.
 
 ## Read before acting

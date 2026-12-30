@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "levelry",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Map out a brainstorm with ChatGPT, connect related ideas on a canvas, and turn the next steps into a board you can work through.",
   "author": {
     "name": "Levelry",
@@ -52,7 +52,7 @@
               "description": "Open the visual editor",
               "prompt": "Open my Levelry canvas.",
               "tools_triggered": "openLevelryEditor",
-              "expected_behavior": "Open the interactive editor and show projects accessible to the connected account."
+              "expected_behavior": "Open the only accessible project automatically, show the picker for several projects, or explain how to get started if there are none."
             },
             {
               "description": "List accessible projects",
@@ -99,7 +99,7 @@
         }
       },
       "publication": {
-        "release_notes": "Updates project targeting guidance: ChatGPT passes the exact project, and the Workspace where supported, on each call without changing other sessions. Invalid targets fail without falling back to another project."
+        "release_notes": "ChatGPT uses the board opened by Levelry after connection and can offer to add the first notes when you have write access."
       },
       "apps": "./.app.json"
     }

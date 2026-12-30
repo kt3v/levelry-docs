@@ -22,6 +22,10 @@ Levelry is a visual knowledge base platform built around:
 Install [Levelry from the ChatGPT directory](https://chatgpt.com/plugins/plugin_asdk_app_6ac9707d0aa881919c80dc052ed4722f).
 The [plugin source](plugins/levelry) uses the dedicated `/mcp/chatgpt` endpoint and the Levelry editor.
 
+Create a free Levelry account or sign in, choose **Read only** or **Read + Write**, then click **Allow**. If you have no projects of your own or shared with you, Levelry tries to create **My first board** under either choice. Only **Read + Write** lets ChatGPT add notes, and you must also have permission to edit the project.
+
+Ask ChatGPT to open Levelry. If you have one accessible project, it opens automatically. If you have several, choose one in the editor.
+
 ## MCP Server
 
 **Endpoint:** `https://levelry-server-hvyc5.ondigitalocean.app/mcp`
