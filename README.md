@@ -28,13 +28,13 @@ Ask ChatGPT to open Levelry. If you have one accessible project, it opens automa
 
 ## MCP Server
 
-**Endpoint:** `https://levelry-server-hvyc5.ondigitalocean.app/mcp`
+**Endpoint:** `https://go.levelry.app/mcp`
 
 **Transport:** HTTP + SSE
 
-**Auth:** Bearer token — user-specific, scoped to your Levelry account.
+**Auth:** OAuth sign-in with your Levelry account. You choose **Read only** or **Read + Write** when you approve access.
 
-See [Getting Your MCP Token](#getting-your-mcp-token) below for setup instructions.
+See [Connect Your Agent](#connect-your-agent) below for setup instructions.
 
 ---
 
@@ -67,31 +67,23 @@ See [Getting Your MCP Token](#getting-your-mcp-token) below for setup instructio
 
 ---
 
-## Getting Your MCP Token
+## Connect Your Agent
 
-Open Levelry, go to the menu and click **MCP**. The settings dialog has two tabs:
+Open Levelry, go to the menu and click **MCP**. Copy the prompt and paste it to your agent. The agent adds the server and opens the sign-in page, where you choose the access level and click **Allow**.
 
-### OAuth Setup (recommended for agentic coding tools)
-Guides for different MCP-compatible tools are available directly in the app. OAuth flow:
-1. Click the auth link provided by Levelry
-2. Authorize access — select the initial project (you can switch projects at any time later)
-3. Grant permission level: read-only or read-write
+To set it up yourself, add a Streamable HTTP server named `levelry` with the URL `https://go.levelry.app/mcp`, then sign in through OAuth. For example:
 
-### API Key Setup (recommended for autonomous agents)
-For standalone agents like OpenClaw or Hermes:
-1. Generate a Bearer token directly in the app
-2. Copy the ready-to-use config snippet
-3. Set permission scope for this key (read-only or read-write)
+```bash
+# Claude Code
+claude mcp add --transport http --scope user levelry https://go.levelry.app/mcp
+claude mcp login levelry
 
-### Quick Config
-
-```yaml
-# OAuth or API key — both use the same config field
-levelry:
-  mcp_token: "<your_token>"
+# Codex
+codex mcp add levelry --url https://go.levelry.app/mcp
+codex mcp login levelry
 ```
 
-Restart the agent after adding the token — Levelry tools will appear automatically.
+Connections that use the previous server address and existing API keys keep working.
 
 ---
 
