@@ -48,7 +48,7 @@ Help the next reader find the decision, understand why it was made and pick up t
 - On `REV_MISMATCH` or `CONFLICT`, re-read the affected objects and revision. Stop on a conflicting change to the same field. Otherwise rebuild against the fresh state and retry once with a new ID for changed arguments. Wait out `SESSION_BUSY`. Correct invalid arguments, re-resolve missing IDs and report permission or capacity limits.
 - Before a bulk edit that can change membership or order, collect and deduplicate target IDs across all requested pages. Changing rows during offset pagination can skip later matches. Refresh source revisions between batches.
 - Inspect `staleRead`, `applied[].dropped`, `partial` and `verified` when returned. Re-read affected sources and the requested view. A row may leave a filter after a successful edit. Verify by ID in the authorized source without the view filter before deciding it is missing. Count distinct source project and object pairs.
-- Report the outcome in the user's language. Name where to find it, what changed and any unresolved items. Distinguish verified results from attempts. For a partial batch, identify the remaining items without replaying successful writes.
+- Report the outcome in the user's language. Link each note or task you name with the `url` or `Note URL` pattern (`noteUrlTemplate` in JSON) from the tool results, rather than linking only the project. The link opens the note in the reader's own view. If the results carry no address, name the project and layer. Say what changed and any unresolved items. Distinguish verified results from attempts. For a partial batch, identify the remaining items without replaying successful writes.
 
 ## Service and skills
 
