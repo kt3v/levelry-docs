@@ -85,6 +85,12 @@ codex mcp login levelry
 
 Connections that use the previous server address and existing API keys keep working.
 
+### Name your agent
+
+When you approve access, **Connect as** lets you choose an agent for the connection or create one. Tasks can then be assigned to that agent, it finds them by asking for its own tasks, and the notes it adds show its name. An agent never has more access than you do. Assigning a task does not start the agent.
+
+Rename or archive agents and change which connection uses them under **Agents** in the settings. Connections without an agent keep working as before.
+
 ---
 
 ## The Skill
